@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RP. | Rakesh P — AI & ML Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#222222',
+                            muted: '#666666',
+                            purple: '#ede9fe',
+                            blue: '#e0f2fe',
+                            bg: '#faf9f8'
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-medium': 'float 5s ease-in-out infinite',
+                        'float-fast': 'float 4s ease-in-out infinite',
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Soft light background with radial glows */
+        body {
+            background-color: #faf9f8;
+            color: #222222;
+            overflow-x: hidden;
+        }
+        .bg-glow-purple {
+            background: radial-gradient(circle, rgba(216, 180, 254, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+        .bg-glow-blue {
+            background: radial-gradient(circle, rgba(186, 230, 253, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+        /* Active nav link pill & underline */
+        .nav-link.active {
+            background-color: #ece9f6;
+            color: #111111;
+            font-weight: 600;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background-color: #333333;
+            border-radius: 9999px;
+        }
+        /* Glassmorphic floating badge */
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+        }
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Print styles for Resume Modal */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #resume-modal, #resume-modal * {
+                visibility: visible;
+            }
+            #resume-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            #resume-modal .modal-box {
+                max-width: 100% !important;
+                max-height: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4d4d8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1aa;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-purple-200 selection:text-gray-900">
+
+    <!-- Background Ambient Radial Glows -->
+    <div class="fixed top-[-10%] left-[-10%] w-[55vw] h-[55vw] rounded-full bg-glow-purple pointer-events-none -z-10 blur-3xl"></div>
+    <div class="fixed bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-glow-blue pointer-events-none -z-10 blur-3xl"></div>
+    <div class="fixed top-[40%] right-[10%] w-[35vw] h-[35vw] rounded-full bg-glow-purple pointer-events-none -z-10 opacity-40 blur-3xl"></div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header id="navbar" class="sticky top-0 z-40 w-full transition-all duration-300 bg-[#faf9f8]/80 backdrop-blur-md border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#home" id="nav-logo" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#222222] hover:opacity-80 transition-opacity">
+                RP.
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" id="desktop-nav">
+                <a href="#home" data-section="home" class="nav-link active px-4 py-2 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-all">Home</a>
+                <a href="#about" data-section="about" class="nav-link px-4 py-2 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-all">About</a>
+                <a href="#skills" data-section="skills" class="nav-link px-4 py-2 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-all">Skills</a>
+                <a href="#experience" data-section="experience" class="nav-link px-4 py-2 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-all">Experience</a>
+                <a href="#projects" data-section="projects" class="nav-link px-4 py-2 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-all">Projects</a>
+                <a href="#education" data-section="education" class="nav-link px-4 py-2 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-all">Education</a>
+                <a href="#contact" data-section="contact" class="nav-link px-4 py-2 rounded-full text-sm text-gray-600 hover:text-gray-900 transition-all">Contact</a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-200/60 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-900 bg-purple-50">Home</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50">About</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50">Skills</a>
+            <a href="#experience" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50">Experience</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50">Projects</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50">Education</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section (Home) -->
+        <section id="home" class="min-h-[calc(100vh-5rem)] flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column: Corner-Bracket Portrait Frame with 4 Floating Badges -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-start relative my-6 lg:my-0">
+                    <div class="relative w-72 sm:w-80 md:w-96 aspect-[4/4.6]">
+                        <!-- Decorative Corner Brackets -->
+                        <div class="absolute -top-3 -left-3 w-7 h-7 border-t-2 border-l-2 border-amber-700/70 rounded-tl-md pointer-events-none"></div>
+                        <div class="absolute -top-3 -right-3 w-7 h-7 border-t-2 border-r-2 border-gray-800/80 rounded-tr-md pointer-events-none"></div>
+                        <div class="absolute -bottom-3 -left-3 w-7 h-7 border-b-2 border-l-2 border-gray-800/80 rounded-bl-md pointer-events-none"></div>
+                        <div class="absolute -bottom-3 -right-3 w-7 h-7 border-b-2 border-r-2 border-amber-700/70 rounded-br-md pointer-events-none"></div>
+
+                        <!-- Portrait Container -->
+                        <div class="w-full h-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/70 bg-gray-900 relative">
+                            <img 
+                                id="hero-portrait"
+                                src="1000312452.png" 
+                                alt="Rakesh P Portrait"
+                                onerror="this.src='https://placehold.co/600x700/1f2937/ffffff?text=Rakesh+P'"
+                                class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                            />
+                        </div>
+
+                        <!-- Floating Badge 1: Python (Top Right) -->
+                        <div class="glass-badge absolute top-8 -right-6 sm:-right-10 px-3.5 py-2 rounded-full flex items-center gap-2 animate-float-slow z-10">
+                            <span class="text-blue-600 flex items-center">
+                                <i data-lucide="code-2" class="w-4 h-4"></i>
+                            </span>
+                            <span class="text-xs sm:text-sm font-semibold text-gray-800">Python</span>
+                        </div>
+
+                        <!-- Floating Badge 2: SQL (Middle Left) -->
+                        <div class="glass-badge absolute top-[38%] -left-6 sm:-left-10 px-3.5 py-2 rounded-full flex items-center gap-2 animate-float-medium z-10" style="animation-delay: 1s;">
+                            <span class="text-rose-500 flex items-center">
+                                <i data-lucide="database" class="w-4 h-4"></i>
+                            </span>
+                            <span class="text-xs sm:text-sm font-semibold text-gray-800">SQL</span>
+                        </div>
+
+                        <!-- Floating Badge 3: Scikit-learn (Lower Left) -->
+                        <div class="glass-badge absolute bottom-20 -left-5 sm:-left-9 px-3.5 py-2 rounded-full flex items-center gap-2 animate-float-fast z-10" style="animation-delay: 2s;">
+                            <span class="text-amber-500 flex items-center">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                            </span>
+                            <span class="text-xs sm:text-sm font-semibold text-gray-800">Scikit-learn</span>
+                        </div>
+
+                        <!-- Floating Badge 4: Pandas (Bottom Right) -->
+                        <div class="glass-badge absolute bottom-12 -right-5 sm:-right-9 px-3.5 py-2 rounded-full flex items-center gap-2 animate-float-medium z-10" style="animation-delay: 1.5s;">
+                            <span class="text-purple-600 flex items-center">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                            </span>
+                            <span class="text-xs sm:text-sm font-semibold text-gray-800">Pandas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Intro, Typewriter, CTAs, Stats -->
+                <div class="lg:col-span-7 flex flex-col items-start lg:pl-6">
+                    <p class="text-base sm:text-lg font-medium text-gray-500 mb-2">Hello, I'm</p>
+                    
+                    <h1 id="hero-name" class="font-display text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-[#2b2b2b] leading-[1.08] mb-5">
+                        Rakesh P
+                    </h1>
+
+                    <!-- Typewriter Subtitle -->
+                    <div class="text-xl sm:text-2xl font-medium text-gray-500 mb-6 flex items-center h-9">
+                        <span>I'm a&nbsp;</span>
+                        <span id="typewriter-text" class="text-gray-800 font-semibold"></span>
+                        <span class="inline-block w-[2px] h-6 bg-gray-800 ml-1 animate-blink"></span>
+                    </div>
+
+                    <!-- Short Bio -->
+                    <p id="hero-bio" class="text-base sm:text-lg text-gray-500 max-w-xl leading-relaxed mb-8"></p>
+
+                    <!-- Three Pill CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 mb-10">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#363636] text-white text-sm font-semibold shadow-lg shadow-gray-900/15 hover:bg-[#222222] hover:-translate-y-0.5 transition-all">
+                            View My Work
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-gray-800 text-sm font-semibold border border-gray-200/80 shadow-sm hover:bg-gray-50 hover:-translate-y-0.5 transition-all">
+                            Get In Touch
+                        </a>
+                        <button id="open-resume-btn" type="button" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-transparent text-gray-800 text-sm font-semibold border border-gray-700 hover:bg-gray-900 hover:text-white hover:-translate-y-0.5 transition-all">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            View Resume
+                        </button>
+                        <a href="https://www.linkedin.com/in/rakesh-p-26020426b/" target="_blank" rel="noopener noreferrer" aria-label="Rakesh P on LinkedIn" title="Connect on LinkedIn" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white text-[#0A66C2] border border-gray-200/80 shadow-sm hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] hover:-translate-y-0.5 transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Stats Row -->
+                    <div class="flex items-center gap-8 sm:gap-12 pt-4 border-t border-gray-200/60 w-full max-w-md">
+                        <div>
+                            <div id="stat-internships" class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">2</div>
+                            <p class="text-[11px] font-semibold uppercase tracking-widest text-gray-400 mt-1">Internships</p>
+                        </div>
+                        <div>
+                            <div id="stat-projects" class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">6</div>
+                            <p class="text-[11px] font-semibold uppercase tracking-widest text-gray-400 mt-1">Projects</p>
+                        </div>
+                        <div>
+                            <div id="stat-cgpa" class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">6.89</div>
+                            <p class="text-[11px] font-semibold uppercase tracking-widest text-gray-400 mt-1">CGPA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="hidden lg:flex justify-center mt-10">
+                <a href="#about" class="flex flex-col items-center gap-2 text-xs font-medium text-gray-400 hover:text-gray-700 transition-colors">
+                    <span class="w-[1px] h-8 bg-gray-300"></span>
+                    <span>Scroll Down</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. About Section -->
+        <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2">Get To Know Me</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">About Me</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div id="about-text" class="lg:col-span-7 space-y-4 text-gray-600 text-base leading-relaxed bg-white/80 backdrop-blur-sm rounded-3xl p-7 sm:p-9 border border-gray-100 shadow-sm"></div>
+                <div id="about-highlights" class="lg:col-span-5 space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- 4. Skills Section -->
+        <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2">My Toolkit</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">Technical Skills</h2>
+            </div>
+            <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- 5. Experience Section -->
+        <section id="experience" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-20 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2">My Journey</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">Internships & Experience</h2>
+            </div>
+            <div id="experience-timeline" class="relative border-l-2 border-gray-200 ml-3 md:ml-6 space-y-8"></div>
+        </section>
+
+        <!-- 6. Projects Section -->
+        <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2">Featured Work</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">Projects</h2>
+            </div>
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- 7. Education Section -->
+        <section id="education" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-20 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2">Academic Background</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">Education</h2>
+            </div>
+            <div id="education-container" class="space-y-6"></div>
+        </section>
+
+        <!-- 8. Contact Section -->
+        <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2">Let's Connect</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#222222]">Get In Touch</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Contact Details Card -->
+                <div class="lg:col-span-5 bg-white/85 backdrop-blur-sm rounded-3xl p-7 sm:p-8 border border-gray-100 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Contact Information</h3>
+                        <p class="text-sm text-gray-500">Feel free to reach out for opportunities, collaborations, or a quick chat.</p>
+                    </div>
+                    <div id="contact-details" class="space-y-4"></div>
+                    <div class="pt-4 border-t border-gray-100">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Connect With Me</p>
+                        <div id="social-links" class="flex items-center gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Card -->
+                <div class="lg:col-span-7 bg-white/85 backdrop-blur-sm rounded-3xl p-7 sm:p-8 border border-gray-100 shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Send Me a Message</h3>
+                    <p class="text-sm text-gray-500 mb-6">Fill out the form below and your message will be sent directly to my inbox.</p>
+
+                    <form id="contact-form" data-endpoint="https://formspree.io/f/mbgyqkgr" action="https://formspree.io/f/mbgyqkgr" method="POST" novalidate class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Full Name <span class="text-rose-500">*</span></label>
+                                <input type="text" id="name" name="name" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:bg-white transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Email Address <span class="text-rose-500">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:bg-white transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Subject <span class="text-gray-400 font-normal normal-case">(Optional)</span></label>
+                            <input type="text" id="subject" name="subject" value="" placeholder="Enter subject (optional)" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:bg-white transition-all">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Message <span class="text-rose-500">*</span></label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Hi Rakesh, I'd love to discuss..." class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-gray-800 focus:bg-white transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Inline Validation Error -->
+                        <div id="form-error" class="hidden items-center gap-2 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                            <span id="form-error-text">Please fill in all required fields with a valid email address.</span>
+                        </div>
+
+                        <!-- Graceful Success Confirmation Banner -->
+                        <div id="form-success" class="hidden flex-col gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-emerald-900">Message prepared for Rakesh P!</p>
+                                    <p id="form-success-text" class="text-xs text-emerald-700 mt-0.5">Your email client should open shortly. You can also copy the message below or email <a href="mailto:rakeshpalanivel4527@gmail.com" class="underline font-semibold">rakeshpalanivel4527@gmail.com</a> directly.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="button" id="copy-message-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    Copy Message
+                                </button>
+                                <a id="retry-mailto-link" href="mailto:rakeshpalanivel4527@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors">
+                                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                    Open Email App
+                                </a>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#363636] text-white text-sm font-semibold hover:bg-[#222222] shadow-lg shadow-gray-900/10 hover:-translate-y-0.5 transition-all">
+                            Send Message
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="border-t border-gray-200/70 bg-white/50 backdrop-blur-sm mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-display text-xl font-extrabold tracking-tight text-[#222222]">RP.</div>
+            <p class="text-xs sm:text-sm text-gray-500">&copy; <span id="current-year"></span> Rakesh P. All rights reserved.</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="mailto:rakeshpalanivel4527@gmail.com" title="Send email via Gmail (rakeshpalanivel4527@gmail.com)" aria-label="Email Rakesh P via Gmail" class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:opacity-80 transition-opacity">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    rakeshpalanivel4527@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/rakesh-p-26020426b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A66C2] hover:opacity-80 transition-opacity">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                    LinkedIn
+                </a>
+                <a href="#home" class="text-xs font-semibold text-gray-500 hover:text-gray-900 flex items-center gap-1 transition-colors">
+                    Back to top <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Resume Preview Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="modal-box bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="no-print px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/80">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-gray-700"></i>
+                    <h3 class="font-bold text-gray-900">Resume Preview — Rakesh P</h3>
+                </div>
+                <button id="close-resume-btn" class="p-2 rounded-full hover:bg-gray-200 text-gray-500 transition-colors" aria-label="Close Resume Modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-gray-700" id="resume-modal-content"></div>
+            <div class="no-print px-6 py-4 border-t border-gray-100 bg-gray-50/80 flex items-center justify-end gap-3">
+                <button id="close-resume-footer-btn" class="px-5 py-2.5 rounded-full text-xs font-semibold text-gray-600 hover:bg-gray-200 transition-colors">Close</button>
+                <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#363636] text-white text-xs font-semibold hover:bg-[#222222] transition-colors">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    Print / Save PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#222222] text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toast-message">Message sent successfully!</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PORTFOLIO DATA CONFIGURATION
+         Edit any text, links, or details below
+    =========================================== -->
+    <script>
+        const portfolioData = {
+            personal: {
+                name: "Rakesh P",
+                initials: "RP.",
+                portraitUrl: "1000312452.png",
+                roles: [
+                    "Data Analytics Enthusiast",
+                    "AI & ML Engineer",
+                    "Python Developer",
+                    "Problem Solver"
+                ],
+                bio: "B.Tech Computer Science and Engineering graduate specializing in Artificial Intelligence and Machine Learning. Proficient in Python, C++ and frontend UI/UX development, with a strong focus on building innovative, data-driven solutions to solve real-world problems.",
+                email: "rakeshpalanivel4527@gmail.com",
+                phone: "+91 9944853278",
+                linkedin: "https://www.linkedin.com/in/rakesh-p-26020426b/",
+                linkedinLabel: "linkedin.com/in/rakesh-p-26020426b",
+                location: "Thanjavur / Bengaluru, India",
+                stats: {
+                    internships: "2",
+                    projects: "6",
+                    cgpa: "6.89"
+                },
+                socials: [
+                    { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/rakesh-p-26020426b/" },
+                    { name: "Email", icon: "mail", url: "mailto:rakeshpalanivel4527@gmail.com" },
+                    { name: "Phone", icon: "phone", url: "tel:+919944853278" }
+                ]
+            },
+            about: {
+                paragraphs: [
+                    "I am a B.Tech Computer Science and Engineering graduate specializing in Artificial Intelligence and Machine Learning from Periyar Maniammai Institute of Science and Technology, Thanjavur.",
+                    "Proficient in Python, C/C++, SQL, and frontend UI/UX development, I enjoy working with real-world datasets—performing thorough data cleaning, exploratory data analysis, visualization, and building predictive solutions.",
+                    "My goal is to leverage machine learning, data analytics, and clean engineering to build innovative, practical, and data-driven applications that solve meaningful problems."
+                ],
+                highlights: [
+                    { icon: "brain", title: "AI & Machine Learning", desc: "Hands-on experience with Scikit-learn, TensorFlow, NumPy, and Pandas." },
+                    { icon: "bar-chart-3", title: "Data Analytics & Visualization", desc: "EDA, statistical analysis, and storytelling using Matplotlib, Seaborn, and SQL." },
+                    { icon: "layout", title: "Frontend & UI/UX", desc: "Building intuitive, user-friendly interfaces to make data insights actionable." }
+                ]
+            },
+            skills: [
+                {
+                    category: "Languages",
+                    icon: "code-2",
+                    color: "text-blue-600 bg-blue-50",
+                    items: ["Python", "C/C++", "SQL"]
+                },
+                {
+                    category: "AI & ML Frameworks",
+                    icon: "cpu",
+                    color: "text-purple-600 bg-purple-50",
+                    items: ["Scikit-learn", "TensorFlow", "NumPy", "Pandas"]
+                },
+                {
+                    category: "Data & Tools",
+                    icon: "database",
+                    color: "text-emerald-600 bg-emerald-50",
+                    items: ["Matplotlib", "Seaborn", "BeautifulSoup", "OpenCV", "Jupyter Notebook", "Google Colab"]
+                },
+                {
+                    category: "Version Control & Core",
+                    icon: "wrench",
+                    color: "text-amber-600 bg-amber-50",
+                    items: ["Git", "GitHub", "Domain AI", "UI/UX Design Fundamentals"]
+                }
+            ],
+            experience: [
+                {
+                    role: "Python Programming Intern",
+                    company: "Fantasy Solution",
+                    duration: "June 2025",
+                    points: [
+                        "Acquired a strong grasp of foundational Python concepts, data types, and the native working execution flow of Python scripts."
+                    ]
+                },
+                {
+                    role: "Data Engineering Intern",
+                    company: "SCION (New Bus Stand)",
+                    duration: "June 2024",
+                    points: [
+                        "Studied core relational database architectures and mastered fundamental SQL concepts and query basics."
+                    ]
+                }
+            ],
+            projects: [
+                {
+                    title: "Interactive Smart Crop Rotation Planner for Sustainable Farming",
+                    tags: ["Python", "MySQL", "HTML", "CSS", "JavaScript"],
+                    highlights: [
+                        "Intelligent planning system to help farmers select optimal crop sequences to improve soil fertility and maximize yield.",
+                        "Computed soil conditions, crop nutrient requirements, seasonal parameters, and historical cultivation data.",
+                        "Intuitive web frontend for actionable recommendations."
+                    ],
+                    accent: "bg-emerald-50 text-emerald-700",
+                    icon: "sprout"
+                },
+                {
+                    title: "E-Commerce Sales & Customer Behavior Analysis",
+                    tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+                    highlights: [
+                        "Analyzed the UCI Online Retail Dataset for sales performance, purchasing behavior, product demand, and geographical revenue.",
+                        "Performed data cleaning, missing-value imputation, duplicate/outlier detection, and cancelled transaction analysis.",
+                        "Conducted univariate, bivariate, multivariate, time-series, and correlation analyses."
+                    ],
+                    accent: "bg-sky-50 text-sky-700",
+                    icon: "shopping-bag"
+                },
+                {
+                    title: "Employee Attrition & Workforce Analytics",
+                    tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+                    highlights: [
+                        "Analyzed the IBM HR Analytics Employee Attrition & Performance dataset to identify turnover drivers.",
+                        "Missing-value and duplicate checks with categorical, numerical, and outlier analysis.",
+                        "Group-by analysis, box plots, count plots, and correlation heatmaps across departments, job roles, overtime, salary, age, and work-life balance."
+                    ],
+                    accent: "bg-purple-50 text-purple-700",
+                    icon: "users"
+                },
+                {
+                    title: "Bank Marketing Campaign & Customer Segmentation Analysis",
+                    tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+                    highlights: [
+                        "Analyzed the UCI Bank Marketing Dataset to evaluate term deposit campaign effectiveness and likely subscriber segments.",
+                        "Target-variable analysis, distribution analysis, cross-tabulations, and grouped statistics across age, job type, education, marital status, and account balance.",
+                        "Investigated contact frequency and communication methods."
+                    ],
+                    accent: "bg-amber-50 text-amber-700",
+                    icon: "landmark"
+                },
+                {
+                    title: "E-Commerce Clickstream & Customer Behavior Analysis",
+                    tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+                    highlights: [
+                        "Analyzed the UCI Clickstream Data for Online Shopping dataset to evaluate user website interactions and browsing activity.",
+                        "Data quality, categorical/numerical, frequency, and cross-variable comparisons across product categories, page locations, and countries.",
+                        "Correlation analysis and outlier detection for conversion insights."
+                    ],
+                    accent: "bg-rose-50 text-rose-700",
+                    icon: "mouse-pointer-click"
+                },
+                {
+                    title: "Student Performance & Academic Analytics",
+                    tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+                    highlights: [
+                        "Analyzed the UCI Student Performance Dataset to examine factors affecting final grade distributions.",
+                        "Data cleaning, descriptive statistics, distribution analysis, and group comparisons across study time, attendance, parental education, family background, and extracurricular activities.",
+                        "Correlation analysis, scatter plots, box plots, heatmaps, and outlier detection."
+                    ],
+                    accent: "bg-indigo-50 text-indigo-700",
+                    icon: "graduation-cap"
+                }
+            ],
+            education: [
+                {
+                    degree: "B.Tech in Computer Science and Engineering (Specialization in AI & ML)",
+                    institution: "Periyar Maniammai Institute of Science and Technology",
+                    location: "Thanjavur, India",
+                    year: "2022 – 2026",
+                    score: "CGPA: 6.89 / 10"
+                },
+                {
+                    degree: "Higher Secondary Certificate (12th Grade)",
+                    institution: "St. Jude Matric Higher Secondary School",
+                    location: "Needamangalam, India",
+                    year: "2022",
+                    score: "Percentage: 60%"
+                }
+            ]
+        };
+
+        // ==========================================
+        // RENDER DYNAMIC CONTENT
+        // ==========================================
+        function renderPortfolio() {
+            const p = portfolioData.personal;
+            document.getElementById('nav-logo').textContent = p.initials;
+            document.getElementById('hero-name').textContent = p.name;
+            document.getElementById('hero-portrait').src = p.portraitUrl;
+            document.getElementById('hero-bio').textContent = p.bio;
+            document.getElementById('stat-internships').textContent = p.stats.internships;
+            document.getElementById('stat-projects').textContent = p.stats.projects;
+            document.getElementById('stat-cgpa').textContent = p.stats.cgpa;
+
+            // About
+            document.getElementById('about-text').innerHTML = portfolioData.about.paragraphs
+                .map(para => `<p>${para}</p>`)
+                .join('');
+
+            document.getElementById('about-highlights').innerHTML = portfolioData.about.highlights.map(item => `
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-gray-900 text-white shrink-0">
+                        <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-sm mb-1">${item.title}</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Skills
+            document.getElementById('skills-grid').innerHTML = portfolioData.skills.map(group => `
+                <div class="bg-white/85 backdrop-blur-sm rounded-3xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="p-2.5 rounded-xl ${group.color}">
+                            <i data-lucide="${group.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">${group.category}</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        ${group.items.map(skill => `
+                            <span class="px-4 py-2 rounded-full bg-gray-50 border border-gray-200/80 text-gray-800 text-sm font-medium hover:bg-gray-900 hover:text-white hover:border-gray-900 transition-colors cursor-default">
+                                ${skill}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Experience
+            document.getElementById('experience-timeline').innerHTML = portfolioData.experience.map(exp => `
+                <div class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#363636] border-4 border-[#faf9f8]"></div>
+                    <div class="bg-white/85 backdrop-blur-sm rounded-3xl p-6 sm:p-7 border border-gray-100 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">${exp.role}</h3>
+                                <p class="text-sm font-medium text-purple-600">${exp.company}</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-semibold w-fit">
+                                ${exp.duration}
+                            </span>
+                        </div>
+                        <ul class="space-y-2 mt-4">
+                            ${exp.points.map(pt => `
+                                <li class="flex items-start gap-2.5 text-sm text-gray-600 leading-relaxed">
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400 shrink-0 mt-0.5"></i>
+                                    <span>${pt}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+
+            // Projects (6 Cards)
+            document.getElementById('projects-grid').innerHTML = portfolioData.projects.map(project => `
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-3 rounded-2xl ${project.accent}">
+                            <i data-lucide="${project.icon}" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-gray-900 mb-3 leading-snug">${project.title}</h3>
+                    <ul class="space-y-2 mb-5 flex-grow">
+                        ${project.highlights.map(h => `
+                            <li class="flex items-start gap-2 text-xs sm:text-sm text-gray-500 leading-relaxed">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gray-300 shrink-0 mt-2"></span>
+                                <span>${h}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100">
+                        ${project.tags.map(tag => `
+                            <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold">${tag}</span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Education
+            document.getElementById('education-container').innerHTML = portfolioData.education.map(edu => `
+                <div class="bg-white/85 backdrop-blur-sm rounded-3xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3.5 rounded-2xl bg-purple-50 text-purple-600 shrink-0">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <div class="w-full">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-lg font-bold text-gray-900">${edu.degree}</h3>
+                                <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold w-fit">${edu.year}</span>
+                            </div>
+                            <p class="text-sm font-medium text-gray-600 mt-1">${edu.institution}</p>
+                            <div class="flex flex-wrap items-center gap-3 mt-3">
+                                <span class="text-xs text-gray-500 flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${edu.location}
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">${edu.score}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Contact Details
+            document.getElementById('contact-details').innerHTML = `
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-xl bg-[#0A66C2]/10 text-[#0A66C2]">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs text-gray-400 font-medium">LinkedIn</p>
+                        <a href="${p.linkedin}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-gray-800 hover:text-[#0A66C2] transition-colors break-all">${p.linkedinLabel}</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-xl bg-gray-100 text-gray-700"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-medium">Phone</p>
+                        <a href="tel:${p.phone.replace(/\s+/g, '')}" class="text-sm font-semibold text-gray-800 hover:text-purple-600 transition-colors">${p.phone}</a>
+                    </div>
+                </div>
+                <a href="mailto:${p.email}" title="Open email client or Gmail to message ${p.email}" class="flex items-center gap-4 p-2 -m-2 rounded-2xl hover:bg-rose-50/70 transition-colors group">
+                    <div class="p-3 rounded-xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition-colors shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs text-gray-400 font-medium group-hover:text-rose-500 transition-colors">Gmail</p>
+                        <span class="text-sm font-semibold text-gray-800 group-hover:text-rose-600 transition-colors break-all">${p.email}</span>
+                    </div>
+                </a>
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-xl bg-gray-100 text-gray-700"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-medium">Location</p>
+                        <span class="text-sm font-semibold text-gray-800">${p.location}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('social-links').innerHTML = p.socials.map(s => `
+                <a href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${s.name}" title="${s.name === 'Email' ? 'Send email to ' + p.email : s.name}" class="p-3 rounded-xl ${s.name === 'LinkedIn' ? 'bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white' : s.name === 'Email' ? 'bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white' : 'bg-gray-100 text-gray-700 hover:bg-[#363636] hover:text-white'} transition-all">
+                    ${s.name === 'LinkedIn'
+                        ? `<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`
+                        : s.name === 'Email'
+                        ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`
+                        : `<i data-lucide="${s.icon}" class="w-5 h-5"></i>`}
+                </a>
+            `).join('');
+
+            // Printable Resume Modal Content
+            document.getElementById('resume-modal-content').innerHTML = `
+                <div class="border-b border-gray-200 pb-4">
+                    <h4 class="font-display text-2xl font-extrabold text-gray-900 tracking-tight">${p.name}</h4>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500 mt-1.5">
+                        <span>${p.phone}</span>
+                        <span>|</span>
+                        <a href="mailto:${p.email}" title="Send email to ${p.email}" class="inline-flex items-center gap-1 text-rose-600 font-medium hover:underline">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                            ${p.email}
+                        </a>
+                        <span>|</span>
+                        <a href="${p.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#0A66C2] font-medium hover:underline">
+                            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                            ${p.linkedinLabel}
+                        </a>
+                        <span>|</span>
+                        <span>${p.location}</span>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Internships</h5>
+                    <div class="space-y-2.5">
+                        ${portfolioData.experience.map(e => `
+                            <div>
+                                <div class="flex flex-wrap justify-between font-semibold text-gray-900">
+                                    <span>${e.company} — ${e.role}</span>
+                                    <span class="text-xs text-gray-500">${e.duration}</span>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-0.5">• ${e.points[0]}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Technical Skills</h5>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                        ${portfolioData.skills.map(s => `
+                            <p><span class="font-semibold text-gray-900">${s.category}:</span> ${s.items.join(', ')}</p>
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Projects (6)</h5>
+                    <div class="space-y-3">
+                        ${portfolioData.projects.map(proj => `
+                            <div>
+                                <div class="flex flex-wrap justify-between gap-1 font-semibold text-gray-900 text-xs">
+                                    <span>${proj.title}</span>
+                                    <span class="text-gray-500 font-normal">${proj.tags.join(', ')}</span>
+                                </div>
+                                <ul class="list-disc list-inside text-[11px] text-gray-600 mt-0.5 space-y-0.5">
+                                    ${proj.highlights.map(h => `<li>${h}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // TYPEWRITER EFFECT
+        // ==========================================
+        function initTypewriter() {
+            const textEl = document.getElementById('typewriter-text');
+            const roles = portfolioData.personal.roles;
+            let roleIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentRole = roles[roleIdx];
+                if (isDeleting) {
+                    textEl.textContent = currentRole.substring(0, charIdx - 1);
+                    charIdx--;
+                } else {
+                    textEl.textContent = currentRole.substring(0, charIdx + 1);
+                    charIdx++;
+                }
+
+                let speed = isDeleting ? 45 : 85;
+                if (!isDeleting && charIdx === currentRole.length) {
+                    speed = 1800;
+                    isDeleting = true;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    speed = 350;
+                }
+
+                setTimeout(type, speed);
+            }
+            type();
+        }
+
+        // ==========================================
+        // NAVIGATION & SCROLL SPY
+        // ==========================================
+        function initNavigation() {
+            const navbar = document.getElementById('navbar');
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('border-gray-200/60', 'shadow-sm');
+                } else {
+                    navbar.classList.remove('border-gray-200/60', 'shadow-sm');
+                }
+
+                let current = 'home';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 140;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-section') === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // ==========================================
+        // SCROLL REVEAL ANIMATION
+        // ==========================================
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // ==========================================
+        // MODAL & TOAST HANDLERS
+        // ==========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        function initInteractions() {
+            const modal = document.getElementById('resume-modal');
+            const openBtn = document.getElementById('open-resume-btn');
+            const closeBtns = [document.getElementById('close-resume-btn'), document.getElementById('close-resume-footer-btn')];
+
+            openBtn.addEventListener('click', () => {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            });
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            closeBtns.forEach(btn => btn.addEventListener('click', closeModal));
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const form = e.target;
+                const nameInput = document.getElementById('name').value.trim();
+                const emailInput = document.getElementById('email').value.trim();
+                const subjectInput = document.getElementById('subject').value.trim();
+                const messageInput = document.getElementById('message').value.trim();
+                const errorBox = document.getElementById('form-error');
+                const errorText = document.getElementById('form-error-text');
+                const successBox = document.getElementById('form-success');
+                const successText = document.getElementById('form-success-text');
+                const retryMailto = document.getElementById('retry-mailto-link');
+
+                // Client-side validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!nameInput || !emailInput || !messageInput) {
+                    errorText.textContent = 'Please fill in your name, email address, and message.';
+                    errorBox.classList.remove('hidden');
+                    errorBox.classList.add('flex');
+                    successBox.classList.add('hidden');
+                    successBox.classList.remove('flex');
+                    return;
+                }
+                if (!emailRegex.test(emailInput)) {
+                    errorText.textContent = 'Please enter a valid email address.';
+                    errorBox.classList.remove('hidden');
+                    errorBox.classList.add('flex');
+                    successBox.classList.add('hidden');
+                    successBox.classList.remove('flex');
+                    return;
+                }
+
+                errorBox.classList.add('hidden');
+                errorBox.classList.remove('flex');
+                const formattedBody = `Hi Rakesh,\n\n${messageInput}\n\n---\nFrom: ${nameInput}\nEmail: ${emailInput}${subjectInput ? `\nTopic: ${subjectInput}` : ''}`;
+                const mailtoSubject = subjectInput ? `${subjectInput} — from ${nameInput}` : `Portfolio Message from ${nameInput}`;
+                const mailtoUrl = `mailto:${portfolioData.personal.email}?subject=${encodeURIComponent(mailtoSubject)}&body=${encodeURIComponent(formattedBody)}`;
+                retryMailto.href = mailtoUrl;
+
+                // Store formatted message for the Copy Message button
+                form.dataset.lastMessage = `${subjectInput ? `Subject: ${subjectInput}\n\n` : ''}${formattedBody}`;
+
+                // Check for optional Formspree / Web3Forms endpoint
+                const endpoint = (form.dataset.endpoint || form.getAttribute('action') || '').trim();
+                if (endpoint) {
+                    const submitBtn = document.getElementById('submit-btn');
+                    const originalBtnHTML = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                    submitBtn.innerHTML = 'Sending...';
+                    fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            name: nameInput,
+                            email: emailInput,
+                            subject: subjectInput,
+                            message: messageInput
+                        })
+                    })
+                    .then(res => {
+                        if (!res.ok) throw new Error('Network response was not ok');
+                        successText.innerHTML = 'Thank you! Your message has been sent directly to Rakesh P. You can also copy it below or email <a href="mailto:rakeshpalanivel4527@gmail.com" class="underline font-semibold">rakeshpalanivel4527@gmail.com</a> directly.';
+                        successBox.classList.remove('hidden');
+                        successBox.classList.add('flex');
+                        showToast('Message sent successfully!');
+                        form.reset();
+                    })
+                    .catch(() => {
+                        successText.innerHTML = 'Could not reach the form server right now. Click <strong>Open Email App</strong> below to send it directly to <a href="mailto:rakeshpalanivel4527@gmail.com" class="underline font-semibold">rakeshpalanivel4527@gmail.com</a>.';
+                        successBox.classList.remove('hidden');
+                        successBox.classList.add('flex');
+                        showToast('Could not send via Formspree. Use Open Email App below.');
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                        submitBtn.innerHTML = originalBtnHTML;
+                        lucide.createIcons();
+                    });
+                } else {
+                    // Default working mailto fallback
+                    successBox.classList.remove('hidden');
+                    successBox.classList.add('flex');
+                    showToast('Opening your email app to send the message...');
+                    window.location.href = mailtoUrl;
+                    form.reset();
+                }
+            });
+
+            // Copy Message button handler (iFrame-safe execCommand fallback)
+            const copyBtn = document.getElementById('copy-message-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    const textToCopy = document.getElementById('contact-form').dataset.lastMessage || '';
+                    if (!textToCopy) return;
+                    const temp = document.createElement('textarea');
+                    temp.value = textToCopy;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('Message copied to clipboard!');
+                    } catch (err) {
+                        showToast('Could not copy automatically. Please copy from your email app.');
+                    }
+                    document.body.removeChild(temp);
+                });
+            }
+        }
+
+        // Initialize everything on DOM ready
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPortfolio();
+            initTypewriter();
+            initNavigation();
+            initScrollReveal();
+            initInteractions();
+        });
+    </script>
+</body>
+</html>
