@@ -1094,29 +1094,38 @@
                     submitBtn.disabled = true;
                     submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
                     submitBtn.innerHTML = 'Sending...';
+
+                    const formData = new FormData(form);
+                    formData.set('_replyto', emailInput);
+                    if (!subjectInput) {
+                        formData.set('subject', `Portfolio Message from ${nameInput}`);
+                    }
+
                     fetch(endpoint, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify({
-                            name: nameInput,
-                            email: emailInput,
-                            subject: subjectInput,
-                            message: messageInput
-                        })
+                        headers: { 'Accept': 'application/json' },
+                        body: formData
                     })
-                    .then(res => {
-                        if (!res.ok) throw new Error('Network response was not ok');
+                    .then(async (res) => {
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok) {
+                            const serverMsg = (data.errors && data.errors.map(err => err.message).join(', ')) || data.error || 'Submission failed';
+                            throw new Error(serverMsg);
+                        }
                         successText.innerHTML = 'Thank you! Your message has been sent directly to Rakesh P. You can also copy it below or email <a href="mailto:rakeshpalanivel4527@gmail.com" class="underline font-semibold">rakeshpalanivel4527@gmail.com</a> directly.';
                         successBox.classList.remove('hidden');
                         successBox.classList.add('flex');
                         showToast('Message sent successfully!');
                         form.reset();
                     })
-                    .catch(() => {
-                        successText.innerHTML = 'Could not reach the form server right now. Click <strong>Open Email App</strong> below to send it directly to <a href="mailto:rakeshpalanivel4527@gmail.com" class="underline font-semibold">rakeshpalanivel4527@gmail.com</a>.';
+                    .catch((err) => {
+                        errorText.textContent = `Formspree returned an error (${err.message}). If this is your first submission, verify your form in Formspree or check your spam folder. You can also click "Open Email App" below.`;
+                        errorBox.classList.remove('hidden');
+                        errorBox.classList.add('flex');
+                        successText.innerHTML = 'Click <strong>Open Email App</strong> below to send it directly to <a href="mailto:rakeshpalanivel4527@gmail.com" class="underline font-semibold">rakeshpalanivel4527@gmail.com</a>.';
                         successBox.classList.remove('hidden');
                         successBox.classList.add('flex');
-                        showToast('Could not send via Formspree. Use Open Email App below.');
+                        showToast('Could not send via Formspree. See message details.');
                     })
                     .finally(() => {
                         submitBtn.disabled = false;
